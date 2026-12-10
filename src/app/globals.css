@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Quotable design tokens
+   Warm off-white canvas, white cards, one orange accent, ink buttons.
+------------------------------------------------------------------- */
+@theme {
+  --color-brand-50: #fff5ef;
+  --color-brand-100: #ffe8db;
+  --color-brand-200: #ffcdb3;
+  --color-brand-300: #ffa67d;
+  --color-brand-400: #ff7c47;
+  --color-brand-500: #ff5a1f;
+  --color-brand-600: #eb4a11;
+  --color-brand-700: #c03a0b;
+
+  --color-ink: #121212;
+  --color-ink-soft: #2b2b2b;
+  --color-muted: #6e6a65;
+  --color-subtle: #9b968f;
+  --color-line: #ebe7e1;
+  --color-line-strong: #ddd8d0;
+  --color-canvas: #f6f4f1;
+  --color-panel: #faf9f7;
+
+  --color-good: #16a34a;
+  --color-good-soft: #ecfdf3;
+  --color-warn: #d97706;
+  --color-warn-soft: #fff8eb;
+  --color-bad: #dc2626;
+  --color-bad-soft: #fef2f2;
+
+  --shadow-card: 0 1px 2px rgb(18 18 18 / 0.04), 0 10px 30px -18px rgb(18 18 18 / 0.18);
+  --shadow-float: 0 24px 60px -24px rgb(255 90 31 / 0.45), 0 10px 24px -12px rgb(18 18 18 / 0.16);
+  --shadow-soft: 0 1px 2px rgb(18 18 18 / 0.05);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-ink);
+}
+
+/* Soft orange glow used behind hero art and feature cards */
+.glow-brand {
+  background:
+    radial-gradient(60% 60% at 70% 70%, rgb(255 122 71 / 0.28) 0%, rgb(255 122 71 / 0) 70%),
+    radial-gradient(40% 40% at 90% 30%, rgb(255 200 170 / 0.35) 0%, rgb(255 200 170 / 0) 70%);
+}
+
+.glow-brand-soft {
+  background: radial-gradient(70% 80% at 85% 90%, rgb(255 122 71 / 0.18) 0%, rgb(255 122 71 / 0) 70%);
+}
+
+.shimmer {
+  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.7) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Scrollbars inside panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
